@@ -61,7 +61,7 @@ Several upstream APIs were renamed or replaced:
 
 - macOS **26.0** or later (both the build machine and the target)
 - Xcode **26** or later
-- Flutter **>= 3.44.0**, Dart **>= 3.8.0**
+- Flutter **>= 3.50.0**, Dart **>= 3.14.0**
 
 ## Installation
 

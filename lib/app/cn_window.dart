@@ -45,12 +45,10 @@ class CNWindowScope extends InheritedWidget {
     required this.toolbarSpansFullWidth,
     required this.windowMaterial,
     required this.windowState,
-    required VoidCallback sidebarToggler,
-    required VoidCallback endSidebarToggler,
-    required VoidCallback statusBarToggler,
-  }) : _sidebarToggler = sidebarToggler,
-       _endSidebarToggler = endSidebarToggler,
-       _statusBarToggler = statusBarToggler;
+    required this._sidebarToggler,
+    required this._endSidebarToggler,
+    required this._statusBarToggler,
+  });
 
   /// Provides the constraints from the [CNWindow] to its descendants.
   final BoxConstraints constraints;

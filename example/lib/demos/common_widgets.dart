@@ -11,6 +11,7 @@ class BezelStylePicker extends StatelessWidget {
 
   /// Called with null when the "default" entry is picked.
   final ValueChanged<CNTextFieldBezelStyle?> onChanged;
+
   final CNTextFieldBezelStyle? value;
 
   @override

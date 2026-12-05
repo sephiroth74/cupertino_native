@@ -38,7 +38,7 @@ import 'demos/theme.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await initializeWindowManager();
+  initializeWindow();
   await WindowManipulator.initialize(enableWindowDelegate: true);
   // Reshape the window chrome once so the Flutter toolbar can draw over a
   // transparent, full-size-content-view titlebar (no native NSToolbar).
@@ -90,23 +90,30 @@ const _entries = <_DemoEntry>[
   _DemoEntry('Theme Tokens', 'paintbrush.pointed', ThemeDemoPage()),
 ];
 
-Future<void> initializeWindowManager() async {
-  await windowManager.ensureInitialized();
+/// Sizes, centers and shows the app window.
+///
+/// window_manager 0.6+ is built on nativeapi: the window is a synchronous
+/// [Window] object, and `ensureInitialized` / `waitUntilReadyToShow` /
+/// `WindowOptions` have no native counterpart.
+void initializeWindow() {
+  final window = WindowManager.instance.getCurrent();
+  if (window == null) {
+    debugPrint('initializeWindow: no current window, keeping the default frame');
+    return;
+  }
 
-  WindowOptions windowOptions = const WindowOptions(
-    skipTaskbar: false,
-    size: Size(1280, 1024),
-    minimumSize: Size(1024, 300),
-    maximumSize: Size(1920, 1080),
-    fullScreen: false,
-    center: true,
-  );
+  // Back to a plain window first, so the size below applies to it.
+  if (window.isFullScreen) window.isFullScreen = false;
+  if (window.isMaximized) window.unmaximize();
+  if (window.isMinimized) window.restore();
 
-  await windowManager.waitUntilReadyToShow(windowOptions, () async {
-    await windowManager.setFullScreen(false);
-    await windowManager.show();
-    await windowManager.focus();
-  });
+  window.setSize(const Size(1280, 1024).toNative(), false);
+  window.minimumSize = const Size(1024, 300).toNative();
+  window.maximumSize = const Size(1920, 1080).toNative();
+  window.center();
+
+  window.show();
+  window.focus();
 }
 
 class AppTheme extends ChangeNotifier {

@@ -244,7 +244,6 @@ class CNSearchField extends CNWidget {
 class _CNSearchFieldState extends CNWidgetState<CNSearchField> {
   TextEditingController? _internalController;
   int _suggestionGeneration = 0;
-
   /// Items of the batch currently displayed by the native popup, keyed by the
   /// id handed to native. Lets `suggestionSelected` resolve back to the exact
   /// [CNSuggestionItem] the app returned.

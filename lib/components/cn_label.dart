@@ -122,7 +122,7 @@ class _CNLabelSimple extends CNLabel {
     String titleText, {
     super.key,
     super.debugLog,
-    String? systemImage,
+    this._systemImage,
     super.font,
     super.foregroundColor,
     super.labelStyle,
@@ -136,7 +136,6 @@ class _CNLabelSimple extends CNLabel {
   }) : _titleText = titleText,
        _font = font,
        _foregroundColor2 = foregroundColor,
-       _systemImage = systemImage,
        super(title: const CNChildText(''));
 
   final CNFont? _font;
